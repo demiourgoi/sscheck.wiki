@@ -50,7 +50,7 @@ def checkExtractBannedUsersList(testSubject : DStream[(UserId, Boolean)] => DStr
   }
 ```
 
-As the test cases are finite (otherwise ScalaCheck wouldn't be able to complete the execution of the tests!), timeouts can be specified both in the data generators and in the formulas, to ensure events occur in a limited time. See out [technical report](http://maude.sip.ucm.es/~adrian/files/sparkTestTR.pdf) for full details on the temporal logic we use. 
+As the test cases are finite (otherwise ScalaCheck wouldn't be able to complete the execution of the tests!), timeouts can be specified both in the data generators and in the formulas, to ensure events occur in a limited time. See our [technical report](http://maude.sip.ucm.es/~adrian/files/sparkTestTR.pdf) for full details on the temporal logic you can use. 
 
 Also this [blog post](http://data42.blogspot.com.es/2015/08/property-based-testing-with-spark.html) has some technical details about the implementation.
 
