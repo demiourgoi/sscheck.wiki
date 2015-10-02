@@ -50,6 +50,12 @@ def checkExtractBannedUsersList(testSubject : DStream[(UserId, Boolean)] => DStr
   }
 ```
 
+Instead of using actual clock time, like it is done for example in the [future matchers in specs2](http://etorreborre.github.io/specs2/guide/SPECS2-3.0/org.specs2.guide.Matchers.html), we
+consider the logical time defined by the batch interval. Each discrete time instant corresponds to the
+time from the start to the end of a batch interval, where for each DStream we can see the RDD at that
+instant, as it was computed instantaneously. In practice that computation is not instantaneous, but the
+synchronization performed by Spark Streaming makes it seem like that, at least when enough computing resources are available, and task scheduling is not delayed too much. This way a **timeout** in a generator or in a property specifies a number of batches to wait for something to happen. 
+
 As the test cases are finite (otherwise ScalaCheck wouldn't be able to complete the execution of the tests!), timeouts can be specified both in the data generators and in the formulas, to ensure events occur in a limited time. See our [technical report](http://maude.sip.ucm.es/~adrian/files/sparkTestTR.pdf) for full details on the temporal logic you can use. 
 
 Also this [blog post](http://data42.blogspot.com.es/2015/08/property-based-testing-with-spark.html) has some technical details about the implementation.
