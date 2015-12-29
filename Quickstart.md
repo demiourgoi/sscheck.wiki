@@ -79,3 +79,7 @@ def forallRDDGenOfNFreqMean = {
 }. set(minTestsOk = 50).verbose 
 ```
 More details in this [blog post](http://data42.blogspot.com.es/2015/07/property-based-testing-with-spark.html) 
+
+## Releases
+ * [Bintray](https://bintray.com/juanrh/maven/sscheck/)
+ * [Spark Packages](http://spark-packages.org/package/juanrh/sscheck)
