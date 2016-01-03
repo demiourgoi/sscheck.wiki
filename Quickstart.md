@@ -1,3 +1,52 @@
+## Maven dependency
+The artifact is hosted at [bintray](https://bintray.com/juanrh/maven/sscheck/view). For usage in Maven add the following to your `pom.xml`.
+
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+<settings xsi:schemaLocation='http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd' xmlns='http://maven.apache.org/SETTINGS/1.0.0' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+<profiles>
+	<profile>
+		<repositories>
+			<repository>
+				<snapshots>
+					<enabled>false</enabled>
+				</snapshots>
+				<id>bintray-juanrh-maven</id>
+				<name>bintray</name>
+				<url>http://dl.bintray.com/juanrh/maven</url>
+			</repository>
+		</repositories>
+		<pluginRepositories>
+			<pluginRepository>
+				<snapshots>
+					<enabled>false</enabled>
+				</snapshots>
+				<id>bintray-juanrh-maven</id>
+				<name>bintray-plugins</name>
+				<url>http://dl.bintray.com/juanrh/maven</url>
+			</pluginRepository>
+		</pluginRepositories>
+		<id>bintray</id>
+	</profile>
+</profiles>
+<activeProfiles>
+	<activeProfile>bintray</activeProfile>
+</activeProfiles>
+</settings>
+```
+
+and use the maven coordinates `es.ucm.fdi:sscheck:sscheckVersion` for a suitable value for `sscheckVersion` (e.g. `0.2.0`).
+
+For usage with sbt 0.13.6+ add the following to your `build.sbt`
+
+```scala
+lazy val sscheckVersion = "0.2.0"
+libraryDependencies += "es.ucm.fdi" %% "sscheck" % sscheckVersion
+resolvers += Resolver.bintrayRepo("juanrh", "maven")
+```
+
+for a suitable value for `sscheckVersion`.
+
 ## Using ScalaCheck with Spark Streaming
 With our library you can use a variant of linear temporal logic to specify ScalaCheck properties of Spark Streaming programs. The simplest thing you can do is requiring a predicate to hold for all the batches of the generated test case DStreams, like in this [property](https://github.com/juanrh/sscheck/blob/master/src/test/scala/es/ucm/fdi/sscheck/spark/demo/StreamingFormulaDemo1.scala):
 ```scala
