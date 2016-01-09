@@ -9,6 +9,8 @@ resolvers += Resolver.bintrayRepo("juanrh", "maven")
 
 for a suitable value for `sscheckVersion`.
 
+sscheck is also indexed in [Spark Packages](http://spark-packages.org/package/juanrh/sscheck).
+
 ## Using ScalaCheck with Spark Streaming
 With our library you can use a variant of linear temporal logic to specify ScalaCheck properties of Spark Streaming programs. The simplest thing you can do is requiring a predicate to hold for all the batches of the generated test case DStreams, like in this [property](https://github.com/juanrh/sscheck/blob/master/src/test/scala/es/ucm/fdi/sscheck/spark/demo/StreamingFormulaDemo1.scala):
 ```scala
@@ -90,7 +92,3 @@ def forallRDDGenOfNFreqMean = {
 }. set(minTestsOk = 50).verbose 
 ```
 More details in this [blog post](http://data42.blogspot.com.es/2015/07/property-based-testing-with-spark.html) 
-
-## Releases
- * [Bintray](https://bintray.com/juanrh/maven/sscheck/)
- * [Spark Packages](http://spark-packages.org/package/juanrh/sscheck)
