@@ -19,6 +19,8 @@ sscheck is also indexed in [Spark Packages](http://spark-packages.org/package/ju
 ## Using ScalaCheck with Spark Streaming
 With our library you can use a variant of linear temporal logic to specify ScalaCheck properties of Spark Streaming programs. The simplest thing you can do is requiring a predicate to hold for all the batches of the generated test case DStreams, like in this [property](https://github.com/juanrh/sscheck/blob/master/src/test/scala/es/ucm/fdi/sscheck/spark/demo/StreamingFormulaDemo1.scala):
 ```scala
+// extend the trait DStreamTLProperty and a Specs2 specification trait 
+// to get access to forAllDStream in a Specs2 example
 def countForallAlwaysProp(testSubject : DStream[Double] => DStream[Long]) = {
     type U = (RDD[Double], RDD[Long])
     val (inBatch, transBatch) = ((_ : U)._1, (_ : U)._2)
@@ -27,9 +29,9 @@ def countForallAlwaysProp(testSubject : DStream[Double] => DStream[Long]) = {
       transBatch(u).count === 1 and
       inBatch(u).count === transBatch(u).first 
     } during numBatches
-    val gen = BatchGen.always(BatchGen.ofN(50, arbitrary[Double]), numBatches)
+    val gen = BatchGen.always(BatchGen.ofNtoM(10, 50, arbitrary[Double]), numBatches)
     
-    DStreamProp.forAll(
+    forAllDStream(
       gen)(
       testSubject)(
       formula)
@@ -64,7 +66,7 @@ def checkExtractBannedUsersList(testSubject : DStream[(UserId, Boolean)] => DStr
       ( always { badInput ==> (always(badIdBanned) during nestedTimeout) } during tailTimeout )  
     }  
     
-    DStreamProp.forAll(gen)(testSubject)(formula)
+    forAllDStream(gen)(testSubject)(formula)
   }
 ```
 
@@ -74,9 +76,9 @@ time from the start to the end of a batch interval, where for each DStream we ca
 instant, as it was computed instantaneously. In practice that computation is not instantaneous, but the
 synchronization performed by Spark Streaming makes it seem like that, at least when enough computing resources are available, and task scheduling is not delayed too much. This way a **timeout** in a generator or in a property specifies a number of batches to wait for something to happen. 
 
-As the test cases are finite (otherwise ScalaCheck wouldn't be able to complete the execution of the tests!), timeouts can be specified both in the data generators and in the formulas, to ensure events occur in a limited time. See our [technical report](http://maude.sip.ucm.es/~adrian/files/sparkTestTR.pdf) for full details on the temporal logic you can use. 
-
-Also this [blog post](http://data42.blogspot.com.es/2015/08/property-based-testing-with-spark.html) has some technical details about the implementation.
+As the test cases are finite (otherwise ScalaCheck wouldn't be able to complete the execution of the tests!), timeouts can be specified both in the data generators and in the formulas, to ensure events occur in a limited time. Other references:
+* Slides for [Random Testing temporal para Spark Streaming](http://maude.sip.ucm.es/~adrian/files/sscheck_meetup.pdf) at [ScalaMAD](http://www.meetup.com/es-ES/Scala-Programming-Madrid/events/227669997/) meetup.
+* See our [technical report](http://maude.sip.ucm.es/~adrian/files/sparkTestTR.pdf) for full details on the temporal logic. 
 
 ## Using ScalaCheck with Spark core
 [Example property](https://github.com/juanrh/sscheck/blob/d1c1799129475fa18e3231f817cad15badeccf8c/src/test/scala/es/ucm/fdi/sscheck/spark/SharedSparkContextBeforeAfterAllTest.scala):
