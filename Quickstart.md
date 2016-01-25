@@ -20,7 +20,7 @@ sscheck is also indexed in [Spark Packages](http://spark-packages.org/package/ju
 With our library you can use a variant of linear temporal logic to specify ScalaCheck properties of Spark Streaming programs. The simplest thing you can do is requiring a predicate to hold for all the batches of the generated test case DStreams, like in this [property](https://github.com/juanrh/sscheck/blob/master/src/test/scala/es/ucm/fdi/sscheck/spark/demo/StreamingFormulaDemo1.scala):
 ```scala
 // extend the trait DStreamTLProperty and a Specs2 specification trait 
-// to get access to forAllDStream in a Specs2 example
+// to use forAllDStream for defining a Specs2 example as a temporal property
 def countForallAlwaysProp(testSubject : DStream[Double] => DStream[Long]) = {
     type U = (RDD[Double], RDD[Long])
     val (inBatch, transBatch) = ((_ : U)._1, (_ : U)._2)
