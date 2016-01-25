@@ -78,6 +78,8 @@ synchronization performed by Spark Streaming makes it seem like that, at least w
 
 As the test cases are finite (otherwise ScalaCheck wouldn't be able to complete the execution of the tests!), timeouts can be specified both in the data generators and in the formulas, to ensure events occur in a limited time. Other references:
 * Slides for [Random Testing temporal for Spark Streaming](http://maude.sip.ucm.es/~adrian/files/sscheck_meetup.pdf) at [ScalaMAD](http://www.meetup.com/es-ES/Scala-Programming-Madrid/events/227669997/) meetup.
+* [Scaladoc](http://juanrh.github.io/doc/sscheck/api).
+* [More example properties](https://github.com/juanrh/sscheck-examples).
 * See our [technical report](http://maude.sip.ucm.es/~adrian/files/sparkTestTR.pdf) for full details on the temporal logic. 
 
 ## Using ScalaCheck with Spark core
