@@ -77,7 +77,7 @@ instant, as it was computed instantaneously. In practice that computation is not
 synchronization performed by Spark Streaming makes it seem like that, at least when enough computing resources are available, and task scheduling is not delayed too much. This way a **timeout** in a generator or in a property specifies a number of batches to wait for something to happen. 
 
 As the test cases are finite (otherwise ScalaCheck wouldn't be able to complete the execution of the tests!), timeouts can be specified both in the data generators and in the formulas, to ensure events occur in a limited time. Other references:
-* Slides for [Random Testing temporal para Spark Streaming](http://maude.sip.ucm.es/~adrian/files/sscheck_meetup.pdf) at [ScalaMAD](http://www.meetup.com/es-ES/Scala-Programming-Madrid/events/227669997/) meetup.
+* Slides for [Random Testing temporal for Spark Streaming](http://maude.sip.ucm.es/~adrian/files/sscheck_meetup.pdf) at [ScalaMAD](http://www.meetup.com/es-ES/Scala-Programming-Madrid/events/227669997/) meetup.
 * See our [technical report](http://maude.sip.ucm.es/~adrian/files/sparkTestTR.pdf) for full details on the temporal logic. 
 
 ## Using ScalaCheck with Spark core
