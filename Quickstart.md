@@ -1,5 +1,5 @@
 # Setup
-Sscheck has been tested with Scala 2.10.5 and Spark 1.4.1.
+Sscheck has been tested with Scala 2.10.5, and Spark 1.4.1 and 1.6.0.
 
 Scaladoc is available [here](http://juanrh.github.io/doc/sscheck/api).
 
