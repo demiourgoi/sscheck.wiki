@@ -7,12 +7,12 @@ Scaladoc is available [here](http://juanrh.github.io/doc/sscheck/api).
 The artifact is hosted at [bintray](https://bintray.com/juanrh/maven/sscheck/view). For using it from maven, see the instructions in that link. For usage with sbt 0.13.6+ add the following to your `build.sbt`:
 
 ```scala
-lazy val sscheckVersion = "0.2.0"
+lazy val sscheckVersion = "0.2.2"
 libraryDependencies += "es.ucm.fdi" %% "sscheck" % sscheckVersion
 resolvers += Resolver.bintrayRepo("juanrh", "maven")
 ```
 
-for a suitable value for `sscheckVersion`.
+for a suitable value for `sscheckVersion`. Also you can take a look to https://github.com/juanrh/sscheck-examples for an example project that uses sscheck.
 
 sscheck is also indexed in [Spark Packages](http://spark-packages.org/package/juanrh/sscheck).
 
