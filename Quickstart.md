@@ -109,4 +109,4 @@ More details in this [blog post](http://data42.blogspot.com.es/2015/07/property-
   * [Making Apache Spark Testing Easy with Spark Testing Base](http://blog.cloudera.com/blog/2015/09/making-apache-spark-testing-easy-with-spark-testing-base/).
   * [SBTB 2014, Kelsey Gilmore-Innis:: I Dream of Gen'ning: ScalaCheck Beyond the Basics](https://www.youtube.com/watch?v=lgyGFG6hBa0).
   * [Effective testing for spark programs Strata NY 2015](http://www.slideshare.net/hkarau/effective-testing-for-spark-programs-strata-ny-2015), see also the [video](https://www.youtube.com/watch?v=xptphvE8-BQ).
-  * [Beyond Collect and Parallelize for Tests Spark Summit East 2016](https://www.youtube.com/watch?v=rOQEiTXNS0g).
+  * [Beyond Collect and Parallelize for Tests Spark Summit East 2016 video](https://www.youtube.com/watch?v=rOQEiTXNS0g), and [slides](http://www.slideshare.net/hkarau/beyond-parallelize-and-collect-spark-summit-east-2016).
