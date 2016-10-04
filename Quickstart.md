@@ -1,7 +1,9 @@
 # Setup
 sscheck has been tested with Scala 2.10.5, and Spark 1.4.1 and 1.6.1.
 
-See the [**scaladoc**](http://juanrh.github.io/doc/sscheck/api).
+See the **scaladoc**
+   - [scala 2.10](http://juanrh.github.io/doc/sscheck/scala-2.10/api)
+   - [scala 2.11](http://juanrh.github.io/doc/sscheck/scala-2.11/api)
 
 ## Maven dependency
 The artifact is hosted at [bintray](https://bintray.com/juanrh/maven/sscheck/view). For using it from maven, see the instructions in that link. For usage with sbt 0.13.6+ add the following to your `build.sbt`:
