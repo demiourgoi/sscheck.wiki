@@ -3,10 +3,13 @@ Probably sscheck-flink is a goof idea, not much importance anyway
 
 # Some tasks
  - split the code into two projects: sscheck-core for the Spark independent code (e.g. Formula); and sscheck-spark for the spark dependent code. Keep a single repo 
- - define distributed specs2 matchers for Flink
+ - define distributed specs2 matchers for Flink: Flink versions of `should existsRecord`, `should forallRecord` and others like `should be empty`, and set operations (check problems pointed out for Spark by Holden Karau, check if something similar happens for Flink too)
  - define generators for Flink
  - define batch properties for Flink
  - define streaming properties for Flink, with a flink version of DStreamTLProperty
+
+Also, other pending tasks from first versions of sscheck:
+ - improve DSL for generators, for example BatchGen only has a method for always, and in general the generators follow more the style of ScalaCheck of just using functions, instead of a finer DSL style like in Specs2
 
 # Goals
 Sscheck for Spark **fell short** in several aspects, let's try to avoid that with the Flink version
