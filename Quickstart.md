@@ -5,6 +5,10 @@ See the **scaladoc**
    - [scala 2.10](http://juanrh.github.io/doc/sscheck/scala-2.10/api)
    - [scala 2.11](http://juanrh.github.io/doc/sscheck/scala-2.11/api)
 
+[Example properties](https://github.com/juanrh/sscheck-examples).
+  - [without quantifiers](https://github.com/juanrh/sscheck-examples/blob/master/src/test/scala/es/ucm/fdi/sscheck/spark/demo/twitter/TwitterAmpcampDemo.scala)
+  - [with quantifiers](https://github.com/juanrh/sscheck-examples/blob/master/src/test/scala/es/ucm/fdi/sscheck/spark/demo/twitter/TwitterAmpcampQuantDemo.scala)
+
 ## Maven dependency
 The artifact is hosted at [bintray](https://bintray.com/juanrh/maven/sscheck/view). For using it from maven, see the instructions in that link. For usage with sbt 0.13.6+ add the following to your `build.sbt`:
 
@@ -83,8 +87,7 @@ As the test cases are finite (otherwise ScalaCheck wouldn't be able to complete 
 
 [![ScalaMAD meetup sscheck video](http://img.youtube.com/vi/ugxskkV9PU8/0.jpg)](http://www.youtube.com/watch?v=ugxskkV9PU8)
 
-* [Scaladoc](http://juanrh.github.io/doc/sscheck/api).
-* [More example properties](https://github.com/juanrh/sscheck-examples).
+* Sscheck at [Apache Big Data Europe 2016](https://apachebigdataeu2016.sched.com/event/8U03/property-based-testing-for-spark-streaming-adrian-riesco-universidad-complutense-de-madrid), see the [slides](http://schd.ws/hosted_files/apachebigdataeu2016/bd/apache_europe.pdf).
 * See our [technical report](http://maude.sip.ucm.es/~adrian/files/sparkTestTR.pdf) for full details on the temporal logic. 
 
 ## Using ScalaCheck with Spark core
