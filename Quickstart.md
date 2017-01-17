@@ -5,7 +5,7 @@ See the **scaladoc**
    - [scala 2.10](http://juanrh.github.io/doc/sscheck/scala-2.10/api)
    - [scala 2.11](http://juanrh.github.io/doc/sscheck/scala-2.11/api)
 
-[Example properties](https://github.com/juanrh/sscheck-examples).
+[Example properties](https://github.com/juanrh/sscheck-examples):
   - [without quantifiers](https://github.com/juanrh/sscheck-examples/blob/master/src/test/scala/es/ucm/fdi/sscheck/spark/demo/twitter/TwitterAmpcampDemo.scala)
   - [with quantifiers](https://github.com/juanrh/sscheck-examples/blob/master/src/test/scala/es/ucm/fdi/sscheck/spark/demo/twitter/TwitterAmpcampQuantDemo.scala)
 
