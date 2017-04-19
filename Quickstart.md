@@ -1,5 +1,5 @@
 # Setup
-sscheck has been tested with Scala 2.10.5, and Spark 1.4.1 and 1.6.1.
+sscheck has been tested with Scala 2.10.6 and 2.11.8, and Spark 1.6.2.
 
 See the **scaladoc**
    - [scala 2.10](http://juanrh.github.io/doc/sscheck/scala-2.10/api)
@@ -13,7 +13,7 @@ See the **scaladoc**
 The artifact is hosted at [bintray](https://bintray.com/juanrh/maven/sscheck/view). For using it from maven, see the instructions in that link. For usage with sbt 0.13.6+ add the following to your `build.sbt`:
 
 ```scala
-lazy val sscheckVersion = "0.2.3"
+lazy val sscheckVersion = "0.3.2"
 libraryDependencies += "es.ucm.fdi" %% "sscheck" % sscheckVersion
 resolvers += Resolver.bintrayRepo("juanrh", "maven")
 ```
